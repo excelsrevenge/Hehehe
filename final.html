@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A surpisee forr Sanviii 🤭</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #f8eaff, #ffeaf2, #eee5ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #674b78;
+    transition: background 1s ease;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 550px);
+    padding: 35px 25px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 10px 35px rgba(120,80,140,0.15);
+    text-align: center;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(24px, 5vw, 34px);
+    color: #9870b5;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+button {
+    display: block;
+    width: 100%;
+    border: 2px solid #e8d5f4;
+    border-radius: 18px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    background: #fbf4ff;
+    color: #76568d;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: #ead8f8;
+    transform: scale(1.035);
+    box-shadow: 0 5px 15px rgba(150,100,180,0.15);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* POPUP */
+
+#popup {
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: min(85%, 390px);
+    padding: 22px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 8px 35px rgba(100,60,120,0.2);
+    color: #805c9c;
+    font-size: 19px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+
+#popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+/* FLOATING PICTURES */
+
+.floating-picture {
+    position: fixed;
+    z-index: 1;
+    bottom: -80px;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    pointer-events: none;
+    animation: pictureFloat 12s linear forwards;
+}
+
+@keyframes pictureFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+
+.floating-flower {
+    position: fixed;
+    bottom: -60px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: flowerFloat 12s linear forwards;
+}
+
+@keyframes flowerFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.75; }
+    85% { opacity: 0.75; }
+    100% {
+        transform: translateY(-115vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+
+/* TULIP EXPLOSION */
+
+.burst-tulip {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+    font-size: 28px;
+    animation: tulipBurst 1.5s ease-out forwards;
+}
+
+@keyframes tulipBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(0.4) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x),var(--y)) scale(1.5) rotate(160deg);
+    }
+}
+
+/* LILY EXPLOSION */
+
+.burst-lily {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+    font-size: 30px;
+    animation: lilyBurst 1.5s ease-out forwards;
+}
+
+@keyframes lilyBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(0.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x),var(--y)) scale(1.5) rotate(-150deg);
+    }
+}
+
+/* LAVENDER BACKGROUND EFFECT */
+
+#lavenderGlow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgba(190, 155, 235, 0.55);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#lavenderGlow.show {
+    opacity: 1;
+}
+
+#lavenderGlow.fade {
+    opacity: 0;
+}
+
+/* FINAL REVEAL */
+
+#finalText {
+    min-height: 100px;
+    font-size: clamp(23px, 5vw, 32px);
+    line-height: 1.5;
+    font-weight: bold;
+    color: #9870b5;
+}
+
+.progress {
+    color: #b69acb;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lavenderGlow"></div>
+<div id="popup"></div>
+
+<div class="card">
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome">
+        <h1>HEYYYYY SANVIII</h1>
+        <p>i have a few questions for uuu</p>
+        <p>sooo let's get starteddd :DD</p>
+        <button onclick="startQuiz()">LETS GOOOO</button>
+    </section>
+
+    <!-- QUESTION 1 -->
+    <section id="q1" class="hidden">
+        <div class="progress">QUESTION 1 / 4</div>
+        <h1>HOWS THE MOOD</h1>
+        <button onclick="answerQ1('very')">VERY GOOD :DD</button>
+        <button onclick="answerQ1('good')">GOODD :))</button>
+        <button onclick="answerQ1('average')">averageee :)</button>
+        <button onclick="answerQ1('bad')">bad :((</button>
+    </section>
+
+    <!-- QUESTION 2 -->
+    <section id="q2" class="hidden">
+        <div class="progress">QUESTION 2 / 4</div>
+        <h1>SOOO WYDDDD</h1>
+        <button onclick="answerQ2('lying')">lyingg downn ✨</button>
+        <button onclick="answerQ2('eating')">eatingg 🍕</button>
+        <button onclick="answerQ2('cooking')">making foodd 🧑‍🍳</button>
+        <button onclick="answerQ2('other')">none of the above ✌️</button>
+    </section>
+
+    <!-- QUESTION 3 -->
+    <section id="q3" class="hidden">
+        <div class="progress">QUESTION 3 / 4</div>
+        <h1>Do u feel comfortable around meeee?</h1>
+        <button onclick="answerQ3('yes')">YESSSS :DDD</button>
+        <button onclick="answerQ3('little')">lilll lill :))</button>
+        <button onclick="answerQ3('notreally')">not rlly ://</button>
+        <button onclick="answerQ3('no')">nahh :((</button>
+    </section>
+
+    <!-- QUESTION 4 -->
+    <section id="q4" class="hidden">
+        <div class="progress">QUESTION 4 / 4</div>
+        <h1>how close am i to ur type??</h1>
+        <button onclick="answerQ4('low')">0-25%</button>
+        <button onclick="answerQ4('mediumlow')">25-50%</button>
+        <button onclick="answerQ4('mediumhigh')">50-75%</button>
+        <button onclick="answerQ4('high')">75-100%</button>
+    </section>
+
+    <!-- SURPRISE SCREEN -->
+    <section id="surprise" class="hidden">
+        <h1>WAITTTT...</h1>
+        <p>there's one more thinggg</p>
+        <button onclick="revealFinal()">WHAT IS ITTT?</button>
+    </section>
+
+    <!-- FINAL QUESTION -->
+    <section id="final" class="hidden">
+        <div id="finalText"></div>
+        <div id="finalOptions" class="hidden">
+            <button onclick="finalAnswer('yes')">YESSS DEFINITELY</button>
+            <button onclick="finalAnswer('maybe')">Im not suree</button>
+            <button onclick="finalAnswer('no')">NOO</button>
+        </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="end" class="hidden">
+        <h1>THANK YOUUU 💜</h1>
+        <p>thats all for nowww :))</p>
+    </section>
+
+</div>
+
+<script>
+
+/* ------------------------------
+   BASIC SCREEN CONTROL
+------------------------------ */
+
+const screens = [
+    "welcome", "q1", "q2", "q3", "q4",
+    "surprise", "final", "end"
+];
+
+function showScreen(id) {
+    screens.forEach(screen => {
+        document.getElementById(screen).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function startQuiz() {
+    showScreen("q1");
+}
+
+/* ------------------------------
+   POPUP SYSTEM
+   Every popup fades in and out.
+------------------------------ */
+
+let popupTimer;
+
+function showPopup(message, callback = null, duration = 1900) {
+    const popup = document.getElementById("popup");
+
+    clearTimeout(popupTimer);
+
+    popup.classList.remove("show");
+    popup.textContent = message;
+
+    // Allow the fade-out/reset to register first.
+    setTimeout(() => {
+        popup.classList.add("show");
+
+        popupTimer = setTimeout(() => {
+            popup.classList.remove("show");
+
+            setTimeout(() => {
+                if (callback) callback();
+            }, 500);
+
+        }, duration);
+
+    }, 30);
+}
+
+/* ------------------------------
+   QUESTION 1
+------------------------------ */
+
+function answerQ1(answer) {
+
+    if (answer === "very") {
+        showPopup("YAYY", () => showScreen("q2"));
+    }
+
+    else if (answer === "good") {
+        showScreen("q2");
+    }
+
+    else if (answer === "average") {
+        showPopup("DWWW", () => showScreen("q2"));
+    }
+
+    else if (answer === "bad") {
+        explodeLilies();
+        showPopup("THIS WILL CHEER U UP DWWW", () => showScreen("q2"));
+    }
+}
+
+/* ------------------------------
+   QUESTION 2
+------------------------------ */
+
+function answerQ2(answer) {
+
+    if (answer === "other") {
+        showPopup("ohhh damm unexpected", () => showScreen("q3"));
+    } else {
+        showScreen("q3");
+    }
+}
+
+/* ------------------------------
+   QUESTION 3
+------------------------------ */
+
+function answerQ3(answer) {
+
+    if (answer === "yes") {
+        explodeTulips();
+        showPopup("YAYYY", () => showScreen("q4"));
+    }
+
+    else if (answer === "little") {
+        showScreen("q4");
+    }
+
+    else if (answer === "notreally") {
+        showPopup(
+            "Oh dear i do not suggest u to continue this quiz",
+            () => showScreen("q4")
+        );
+    }
+
+    else if (answer === "no") {
+        showPopup(
+            "dont take this quizz rnn, save it for laterr",
+            () => showScreen("end"),
+            2300
+        );
+    }
+}
+
+/* ------------------------------
+   QUESTION 4
+------------------------------ */
+
+function answerQ4(answer) {
+
+    if (answer === "low") {
+        showPopup(
+            "do not continue this quizzz its fineee 😭",
+            () => showScreen("end"),
+            2300
+        );
+    }
+
+    else if (answer === "mediumlow") {
+        showPopup(
+            "ahhh its fine continue wht u were doingg",
+            () => showScreen("end"),
+            2300
+        );
+    }
+
+    else if (answer === "mediumhigh") {
+        showPopup(
+            "okiee this might not be that badd",
+            () => showScreen("surprise")
+        );
+    }
+
+    else if (answer === "high") {
+        lavenderEffect();
+
+        showPopup(
+            "YAYYYY",
+            () => showScreen("surprise"),
+            2100
+        );
+    }
+}
+
+/* ------------------------------
+   LAVENDER BACKGROUND
+------------------------------ */
+
+function lavenderEffect() {
+    const glow = document.getElementById("lavenderGlow");
+
+    glow.classList.remove("fade");
+    glow.classList.add("show");
+
+    setTimeout(() => {
+        glow.classList.add("fade");
+
+        setTimeout(() => {
+            glow.classList.remove("show");
+            glow.classList.remove("fade");
+        }, 1300);
+
+    }, 1700);
+}
+
+/* ------------------------------
+   TULIP AND LILY EXPLOSIONS
+------------------------------ */
+
+function makeBurst(symbol, className) {
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    for (let i = 0; i < 22; i++) {
+        const flower = document.createElement("div");
+
+        flower.textContent = symbol;
+        flower.className = className;
+
+        flower.style.left = centerX + "px";
+        flower.style.top = centerY + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 90 + Math.random() * 220;
+
+        flower.style.setProperty("--x",
+            Math.cos(angle) * distance + "px"
+        );
+
+        flower.style.setProperty("--y",
+            Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => flower.remove(), 1600);
+    }
+}
+
+function explodeTulips() {
+    makeBurst("🌷", "burst-tulip");
+}
+
+function explodeLilies() {
+    makeBurst("💮", "burst-lily");
+}
+
+/* ------------------------------
+   FINAL SURPRISE QUESTION
+------------------------------ */
+
+function revealFinal() {
+    showScreen("final");
+
+    const text = document.getElementById("finalText");
+    const options = document.getElementById("finalOptions");
+
+    text.textContent = "";
+    options.classList.add("hidden");
+
+    const firstLine = "Soooo likee, the final question isss";
+    const secondLine = " CAN I BE YOUR BOYFRIEND??";
+
+    let i = 0;
+
+    function typeFirstLine() {
+        if (i < firstLine.length) {
+            text.textContent += firstLine.charAt(i);
+            i++;
+            setTimeout(typeFirstLine, 90);
+        } else {
+            setTimeout(typeSecondLine, 900);
+        }
+    }
+
+    let j = 0;
+
+    function typeSecondLine() {
+        if (j < secondLine.length) {
+            text.textContent += secondLine.charAt(j);
+            j++;
+            setTimeout(typeSecondLine, 100);
+        } else {
+            setTimeout(() => {
+                options.classList.remove("hidden");
+            }, 500);
+        }
+    }
+
+    typeFirstLine();
+}
+
+/* ------------------------------
+   FINAL ANSWERS
+------------------------------ */
+
+function finalAnswer(answer) {
+
+    if (answer === "yes") {
+        showScreen("end");
+
+        const end = document.getElementById("end");
+
+        end.innerHTML = `
+            <h1>🌷 :DD 🌷</h1>
+            <h1>YAYYYY</h1>
+            <p> :DDDDDD ( TEXTTTTT ME RNNN 🤭🤭) </p>
+        `;
+
+        // A few extra flower bursts!
+        explodeTulips();
+        setTimeout(explodeTulips, 450);
+        setTimeout(explodeTulips, 900);
+    }
+
+    else if (answer === "maybe") {
+        showScreen("end");
+
+        document.getElementById("end").innerHTML = `
+            <h1>OKIEE TAKE UR TIMEEE</h1>
+            <p> :)) </p>
+        `;
+    }
+
+    else if (answer === "no") {
+        showScreen("end");
+
+        document.getElementById("end").innerHTML = `
+            <h1>OKIEEE WE CAN STAY FRIENDSSS NWWWW :)))</h1>
+        `;
+    }
+}
+
+/* ------------------------------
+   FLOATING FLOWERS + PICTURES
+------------------------------ */
+
+// FLOWERS
+const backgroundFlowers = ["🌷", "🌷", "🪷", "🪷", "🌸"];
+
+function createBackgroundFlower() {
+    const flower = document.createElement("div");
+
+    flower.textContent = backgroundFlowers[
+        Math.floor(Math.random() * backgroundFlowers.length)
+    ];
+
+    flower.className = "floating-flower";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (22 + Math.random() * 25) + "px";
+
+    const duration = 9 + Math.random() * 8;
+    flower.style.animationDuration = duration + "s";
+
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), duration * 1000);
+}
+
+// YOUR PICTURES
+const pictures = [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+];
+
+function createFloatingPicture() {
+    const img = document.createElement("img");
+
+    img.src = pictures[
+        Math.floor(Math.random() * pictures.length)
+    ];
+
+    img.className = "floating-picture";
+    img.style.left = Math.random() * 95 + "vw";
+    img.style.width = (75 + Math.random() * 60) + "px";
+    img.style.height = img.style.width;
+
+    const duration = 9 + Math.random() * 7;
+    img.style.animationDuration = duration + "s";
+
+    img.onerror = () => img.remove();
+
+    document.body.appendChild(img);
+    setTimeout(() => img.remove(), duration * 1000);
+}
+
+// START BOTH
+setInterval(createBackgroundFlower, 650);
+setInterval(createFloatingPicture, 1200);
+
+
+</script>
+
+</body>
+</html>
